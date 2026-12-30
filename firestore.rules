@@ -1,0 +1,18 @@
+rules_version = '2';
+// Regole per Impegni. Sostituisci ID-PROGETTO con l'ID del progetto Firebase
+// e pubblicale da Console Firebase > Firestore > Regole.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function casa() {
+      return request.auth != null && request.auth.token.email == 'casa@ID-PROGETTO.firebaseapp.com';
+    }
+    // nomi e colori dei profili: servono prima di entrare, per scegliere "chi sei"
+    match /pubblico/{doc} {
+      allow read: if true;
+      allow write: if casa();
+    }
+    match /{document=**} {
+      allow read, write: if casa();
+    }
+  }
+}
