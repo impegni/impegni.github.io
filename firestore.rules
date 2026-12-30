@@ -1,10 +1,9 @@
 rules_version = '2';
-// Regole per Impegni. Sostituisci ID-PROGETTO con l'ID del progetto Firebase
-// e pubblicale da Console Firebase > Firestore > Regole.
+// Regole di Impegni (progetto Firebase impegni-56075), pubblicate da Console Firebase > Firestore > Regole.
 service cloud.firestore {
   match /databases/{database}/documents {
     function casa() {
-      return request.auth != null && request.auth.token.email == 'casa@ID-PROGETTO.firebaseapp.com';
+      return request.auth != null && request.auth.token.email == 'casa@impegni-56075.firebaseapp.com';
     }
     // nomi e colori dei profili: servono prima di entrare, per scegliere "chi sei"
     match /pubblico/{doc} {

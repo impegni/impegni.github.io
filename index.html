@@ -249,7 +249,14 @@ ul.list .done .txt{text-decoration:line-through;color:var(--muted)}
 // ================== CONFIGURAZIONE ==================
 // Incolla qui il blocco firebaseConfig. Finché resta null il sito funziona in modalità prova
 // (i dati restano solo su questo dispositivo).
-const FIREBASE_CONFIG = null;
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyD3xiPZyvEmm1s8Ytq90ENDDJVPkPw7hvU",
+  authDomain: "impegni-56075.firebaseapp.com",
+  projectId: "impegni-56075",
+  storageBucket: "impegni-56075.firebasestorage.app",
+  messagingSenderId: "430857937683",
+  appId: "1:430857937683:web:6021ec88ffa9841eb930e6"
+};
 const FIREBASE_VERSION = '10.12.2';
 // Account del sito: la sua password è il PIN, scelto al primo accesso.
 const CASA_EMAIL = FIREBASE_CONFIG ? 'casa@' + FIREBASE_CONFIG.authDomain : '';
